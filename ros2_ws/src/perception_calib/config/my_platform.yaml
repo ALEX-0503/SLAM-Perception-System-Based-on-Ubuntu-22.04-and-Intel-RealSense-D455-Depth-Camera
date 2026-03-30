@@ -1,0 +1,92 @@
+# Phase 2: copy to e.g. config/my_platform.yaml and edit. Launch with:
+#   ros2 launch perception_calib phase2_calibration.launch.py config_file:=/path/to/my_platform.yaml
+#
+# Frames: RealSense with align_depth typically uses camera_color_optical_frame for aligned depth.
+# "print_bed" is your platform frame: choose origin (e.g. front-left of bed) and Z up normal to the plate.
+
+tf_chain_verifier:
+  ros__parameters:
+    parent_frame: "camera_color_optical_frame"
+    child_frame: "print_bed"
+    poll_period_sec: 2.0
+    startup_warn_sec: 3.0
+
+static_platform_tf:
+  ros__parameters:
+    parent_frame: "camera_color_optical_frame"
+    child_frame: "print_bed"
+    # Meters: translation from parent to child origin (see CALIBRATION.md).
+    translation_m: [0.0, 0.0, 0.35]
+    # Degrees: roll, pitch, yaw (fixed-frame XYZ, REP-103).
+    rotation_rpy_deg: [180, 0.0, 0.0]
+
+timestamp_verifier:
+  ros__parameters:
+    color_topic: "/camera/camera/color/image_raw"
+    aligned_depth_topic: "/camera/camera/aligned_depth_to_color/image_raw"
+    queue_size: 30
+    slop_sec: 0.05
+    report_period_sec: 2.0
+    max_pairs: 500
+    warn_max_sync_delta_ms: 25.0
+
+# ROI in print_bed frame (meters). Logged at startup; same values feed roi_monitor.
+roi_params_log:
+  ros__parameters:
+    frame_id: "print_bed"
+    x_min: -0.10
+    x_max: 0.10
+    y_min: -0.10
+    y_max: 0.10
+    z_min: -0.02
+    z_max: 0.05
+
+roi_monitor:
+  ros__parameters:
+    depth_topic: "/camera/camera/aligned_depth_to_color/image_raw"
+    camera_info_topic: "/camera/camera/aligned_depth_to_color/camera_info"
+    roi_frame_id: "print_bed"
+    x_min: -0.10
+    x_max: 0.10
+    y_min: -0.10
+    y_max: 0.10
+    z_min: -0.02
+    z_max: 0.05
+    layer_height_m: 0.0002
+    layer_index: 0
+    depth_scale: 0.001
+    depth_decimation: 2
+    min_valid_points: 10
+    log_period_sec: 0.5
+    tf_lookup_timeout_sec: 0.5
+
+defect_rules:
+  ros__parameters:
+    map_frame: "map"
+    camera_frame: "camera_link"
+    tf_lookup_timeout_sec: 0.5
+    poll_tf_period_sec: 0.1
+    drift_origin_delay_sec: 0.5
+    drift_xy_warn_m: 0.02
+    drift_xy_crit_m: 0.05
+    drift_z_warn_m: 0.015
+    drift_z_crit_m: 0.04
+    dep_height_warn_m: 0.0008
+    dep_height_crit_m: 0.002
+    dep_volume_under_ratio: 0.75
+    dep_volume_over_ratio: 1.25
+    volume_baseline_median_samples: 30
+    warp_std_warn_m: 0.0015
+    warp_std_crit_m: 0.004
+    warp_grad_warn_m: 0.0008
+    warp_grad_crit_m: 0.0025
+    max_invalid_depth_ratio: 0.35
+    max_mean_height_temporal_variance_m2: 2.5e-7
+    temporal_history_length: 12
+    min_samples_for_temporal_var: 5
+    topic_measured_mean_height: "/roi_monitor/measured_mean_height_m"
+    topic_height_deviation: "/roi_monitor/height_deviation_m"
+    topic_invalid_ratio: "/roi_monitor/invalid_depth_ratio"
+    topic_volume_proxy: "/roi_monitor/volume_proxy_points"
+    topic_height_std: "/roi_monitor/height_std_m"
+    topic_warp_grad: "/roi_monitor/warping_gradient_proxy_m"

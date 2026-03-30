@@ -1,0 +1,9 @@
+# Reference: tuning constants in launch/rtabmap_d455.launch.py (_RTABMAP_TUNING).
+# Official semantics: introlab/rtabmap corelib Parameters.h (same names as CLI --Key/SubKey value).
+#
+# Grid/CellSize: 0.02        — occupancy / voxel grid resolution (~2 cm; plan target 1–2 cm).
+# Grid/RangeMax: 6.0         — cap projected range (m) to limit map growth in bench scenes.
+# Mem/ImagePreDecimation: 2 — shrink RGB (and depth if larger) before features; lowers RAM/CPU.
+# Mem/NotLinkedNodesKept: false — drop unlinked nodes from DB to reduce long-term memory use.
+# Rtabmap/TimeThr: 700       — max map update duration (ms); WM→LTM transfer if exceeded (0 = inf).
+# Rtabmap/MemoryThr: 450     — max working-memory nodes; extra WM nodes moved to LTM (0 = inf).

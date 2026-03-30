@@ -1,0 +1,21 @@
+# 忽略所有 ROS 数据库
+*.db3
+*.db3-shm
+*.db3-wal
+*.bag
+*.mcap
+
+# 忽略数据文件夹
+bags/
+
+# 忽略 ROS2 编译输出（非常重要！）
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# 忽略 Python 缓存
+__pycache__/
+*.pyc
+
+# 忽略二进制安装包
+*.deb

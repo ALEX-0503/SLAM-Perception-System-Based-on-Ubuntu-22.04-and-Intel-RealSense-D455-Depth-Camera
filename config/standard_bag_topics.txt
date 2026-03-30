@@ -1,0 +1,22 @@
+# Topics for SLAM + ROI offline development (realsense2_camera defaults:
+# camera_namespace=camera, camera_name=camera → prefix /camera/camera/)
+#
+# Edit if you change camera_namespace / camera_name in launch.
+#
+# Core RGB-D (aligned depth matches color pixels — enable align_depth in start_d455_for_slam.sh)
+/camera/camera/color/image_raw
+/camera/camera/color/camera_info
+/camera/camera/depth/image_rect_raw
+/camera/camera/depth/camera_info
+/camera/camera/aligned_depth_to_color/image_raw
+/camera/camera/aligned_depth_to_color/camera_info
+#
+# TF tree (RTAB-Map / rviz)
+/tf
+/tf_static
+#
+# Optional: point cloud if you launch with pointcloud.enable:=true
+# /camera/camera/depth/color/points
+#
+# Optional: IMU (enable in launch) for future fusion
+# /camera/camera/imu

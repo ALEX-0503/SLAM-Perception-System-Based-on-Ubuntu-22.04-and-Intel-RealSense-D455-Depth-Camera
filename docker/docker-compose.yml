@@ -1,0 +1,15 @@
+# Build: docker compose -f docker/docker-compose.yml build
+# Shell: docker compose -f docker/docker-compose.yml run --rm dev
+# USB D455: host must have udev rules; container needs device access (privileged or cgroup rules).
+services:
+  dev:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    network_mode: host
+    privileged: true
+    environment:
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-0}
+    volumes:
+      - ..:/workspace
+    working_dir: /workspace
